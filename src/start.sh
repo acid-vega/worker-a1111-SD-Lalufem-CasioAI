@@ -5,7 +5,9 @@ set -e
 #                         Download CivitAI Model                              #
 # ---------------------------------------------------------------------------- #
 
-MODEL_PATH="/model.safetensors"
+MODEL_PATH="/model.ckpt"
+CIVITAI_MODEL_ID="2071084"
+
 
 if [ ! -f "$MODEL_PATH" ]; then
     echo "Downloading model from CivitAI..."
@@ -51,7 +53,7 @@ python /stable-diffusion-webui/webui.py \
   --skip-python-version-check \
   --skip-torch-cuda-test \
   --skip-install \
-  --ckpt /model.safetensors \
+  --ckpt ${MODEL_PATH} \
   --opt-sdp-attention \
   --disable-safe-unpickle \
   --port 3000 \
